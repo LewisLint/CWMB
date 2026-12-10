@@ -1,5 +1,6 @@
 {
   "name": "Arch BTW",
+
   "build": {
     "dockerfile": "Dockerfile"
   },
