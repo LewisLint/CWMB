@@ -48,7 +48,7 @@ int main() {
         printf("The file provided was not a (valid) .wmb\nContinue? [y/N]");
         char ch;
 
-        if (scanf("%c", &ch)!='\n') {
+        if (scanf(" %c", &ch)!=1 || (ch != 'y' && ch != 'Y')) {
                 // now, this is probably 100%, but on the off
                 // chance that just the magic number is fucked
                 // up, you can still continue (or get your 
@@ -64,10 +64,46 @@ int main() {
 
 
     char rbuf[1024];    // prolly overkill, but idgaf
+                        // if it breaks that sounds 
+                        // like an issue, not an issme
 
     fread(rbuf, 1, sizeof(rbuf), file);
     
-    printf("%02x (%c)\n", rbuf[38], rbuf[38]);
+    printf("\n");
+//    printf("%02x (%c)\n", rbuf[38], rbuf[38]);
+
+
+        // printing some bullshit for
+        // debugging purposes
+        // idk wtf im  doing lol
+
+
+
+//    uint32_t shit[24];
+//    size_t n = fread(shit, sizeof(uint32_t), 24, file);
+//            // why the fuck are we doing the
+//            // size of uint32, what the hell is
+//            // that, a 32 bit integer?
+//            // why do we need 2^32-1 bytes?
+//                // oh nvm we're grabbing '24,' from the 
+//                // third argument
+//                // fucking dumbasss
+//
+//    for (size_t     // nice lil trick i learned with declaring `i` in loops
+//            i = 0; i < n; i++) {
+//        printf("0x%02zx: 0x%08x (%u)\n", i*4, shit[i], shit[i]);
+//    }
+
+
+
+    uint32_t date;
+
+    fseek(file, 4, SEEK_SET);
+
+    fread(&date, 1, 4, file);
+
+    printf("Build Date: ");
+    printf("%02x \n", date);
 
     fclose(file);
     free(path);
