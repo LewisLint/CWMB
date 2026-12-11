@@ -40,13 +40,19 @@ void readb(FILE *fp, int a, int b, char *out) {
 
 
 
-int main() {
-    char *path = NULL;
-    printf("What path is your .wmb located? ");
+int main(int argc, char **argv) {
+    if (argc < 2){
+        printf("Not enough args to call cwmb\n");
+        return 1;
+    }
+    
+    char *path = argv[1];
+//    printf("What path is your .wmb located? ");
+    // artifact from before using args
 
-    scanf("%ms", &path); 
-    printf("[i] `path` = %s\n", path);
-        // dont forget free(path);
+
+//    scanf("%ms", &path); 
+        // dont forget ;
         // im gonna prolly forget anyways
 
      if (access(path, F_OK) == -1){
@@ -68,7 +74,6 @@ int main() {
     if (file == NULL){
         printf("Failed to open file\n");    // dunno why the  fuck i made 3 different 
                                             // errors for it, but who gives a shit
-        free(path);
         return 1;   // same exit code 
                     // as the other file exit codes
     }
@@ -86,7 +91,6 @@ int main() {
             printf("Exiting...\n");
             fclose(file);   // every branch must
                             // free file and path
-            free(path);
             return 1;
         }
     }
@@ -125,33 +129,23 @@ int main() {
 
 
 
-//    uint32_t date;
-//
-//    fseek(file, 4, SEEK_SET);
-//
-//    fread(&date, 1, 4, file);
-//
-//    printf("Build Date: ");
-//    printf("%02x \n", date);
-//
-//    fclose(file);
-//    free(path);
-        // replaced with `readb`
+    uint32_t date;
+
+    fseek(file, 4, SEEK_SET);
+
+    fread(&date, 1, 4, file);
+
+    printf("Build Date: ");
+    printf("%02x \n", date);
+
 
 
 
     char out[256];
 
-    readb(file, 4, 8, out);
-
-    printf("Date built: ");
-    for (int i; i<4;i++){
-        printf("%02x", out[i]);
-        out[i]='\0';
-    }
 
     readb(file, 12, 16, out);
-    printf("\nFlags n shit: ");
+    printf("\nFlags: ");
     for (int i=0;i<4;i++){
         printf("%02x", (unsigned char)out[i]);
     }
@@ -169,9 +163,9 @@ int main() {
 
     for (int j=0;j<2;j++){
         if (j%2!=0){
-            printf("\n\tMax: ");
+            printf("\n   Max: ");
         } else {
-            printf("\n\tMin: ");
+            printf("\n   Min: ");
         }
         int s = j*3;
         
@@ -187,9 +181,10 @@ int main() {
         // why the fuck did i make a loop?
         // this will serve as a memior of my stuborness
 
-    printf("\n");
+    printf("\n\n");
 
                     // this next section will have bones and shit
+    printf("Bones:\n");
     uint32_t bo=0;
     uint32_t bc=0;
         // we need to use uint32 because
@@ -200,7 +195,7 @@ int main() {
 
     readb(file, 40, 44, out);
     memcpy(&bo, out, sizeof(bo));
-    readb(file, 40, 48, out);
+    readb(file, 44, 48, out);
     memcpy(&bc, out, sizeof(bc));   // c is weird and 
                                     // randomly decides
                                     // that you need
@@ -209,12 +204,59 @@ int main() {
                                     // i just straight up fucking guess
                                     // lmfao
     
-    printf("Bone offset: %u (0x%x)\nBone count: %u\n", bo,bo,bc);
+    printf("   Bone offset:\t\t%u (0x%x)\n"
+           "   Bone count:\t\t%u\n", bo,bo,bc);
 
     uint32_t bi1 = 0;
     uint32_t bi2 = 0;
+        // bone index translate
+        // ill figure out what the hell this means sometime
+        
+    // ... okay so bi1 is `bone translate offset,`  
+    // all it does is tell the .wmb how far to jump
+    // ahead to reach the bone translation data
+    //
+    // bi2 is `bone translate size,` and all it does
+    // is tell the parser how many bytes the translation
+    // date is in bytes, or the amount of entries -- cant confirm yet
+    // it basically just prevents the parser from bleeding into the next
+    // section
 
+    readb(file, 48, 52, out);
+    memcpy(&bi1, out, sizeof(bi1));
+    readb(file, 52, 56, out);
+    memcpy(&bi2, out, sizeof(bi2));
+    printf("   Bone translate off:\t%u\n", bi1);
+    printf("   Bone translate size:\t%u\n", bi2);
+
+    // im begginning to figure out that half of  
+    // this bullshit is just "4 bytes tell you the offset, the other 4 tells you the size"
+    printf("\nVertex groups:\n");
+    uint32_t off = 0;   // im standardizing 'offset' and 'size' due to reasons defined above
+    uint32_t size= 0;
+    
+    readb(file, 56, 60, out);
+    memcpy(&off, out, sizeof(off));
+    readb(file, 60, 64, out);
+    memcpy(&size, out, sizeof(off));
+    printf("   Vertex group offset:\t%u\n", off);
+    printf("   Vertex group count:\t%u\n", size);
+    
+    printf("Batches:\n");
+    // deadass might just make a function for this
+
+    readb(file, 64, 68, out);
+    memcpy(&off, out, sizeof(off));
+    readb(file, 68, 72, out);
+    memcpy(&size, out, sizeof(size));
+
+    printf("   Batches offset:\t%u\n"
+           "   Batches count:\t%u \n", off, size);
+    
+        // ... fuck it
+        // im making a function
+
+    
 
     fclose(file);
-    free(path);
 }
