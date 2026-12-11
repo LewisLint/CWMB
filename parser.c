@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include "fcheck.c" // because tcc is a retard and `-run` wont work if i dont do this
 #include <stdbool.h>
+#include <string.h> // i was too lazy to click `gg`
 #include <errno.h>  // im fucking stupid, 
                     // i forgot to import
                     // this for `errno`
@@ -21,6 +22,8 @@
 int fcheck(char *argv);
     // calling function from fcheck.c
 
+
+    
 void readb(FILE *fp, int a, int b, char *out) {
     fseek(fp, a, SEEK_SET);
     out[fread(out, 1, b-a, fp)]='\0';
@@ -38,6 +41,17 @@ void readb(FILE *fp, int a, int b, char *out) {
         // be safe
 }
 
+void groups(FILE *fp, int a, int b, char *buf, uint32_t *out1, uint32_t *out2){
+    *out1 = 0;
+    *out2 = 0;
+    int c = (b - a) / 2;
+
+    readb(fp, a, b-c, buf);
+    memcpy(out1, buf, sizeof(*out1));
+    readb(fp, a+c, b, buf);
+    memcpy(out2, buf, sizeof(*out2));
+    
+}
 
 
 int main(int argc, char **argv) {
@@ -155,7 +169,6 @@ int main(int argc, char **argv) {
     float bbox[24]={0};
 
     readb(file, 16, 40, out);
-#include <string.h> // i was too lazy to click `gg`
 
     memcpy(bbox, out, sizeof(bbox));    // put the bullshit 
                                         // into bbox
@@ -256,7 +269,17 @@ int main(int argc, char **argv) {
         // ... fuck it
         // im making a function
 
+
+    groups(file, 72, 80, out, &off, &size);
+    printf("LODs:\n");
+    printf("   LODs offset:\t%u\n"
+           "   LODs count:\t%u\n",
+           off, size);
     
+    printf("Mesh Materials:\n");
+    groups(file, 80, 88, out, &off, &size);
+    printf("   Mesh material offset:\t%u\n", off);
+    printf("   Mesh material count:\t%u\n", size);
 
     fclose(file);
 }
