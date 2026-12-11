@@ -6,10 +6,39 @@
 #include <errno.h>  // im fucking stupid, 
                     // i forgot to import
                     // this for `errno`
+#include <stdint.h>     // i guess for different data types
+#include <strings.h> // strings n shit
 
-
+    // i added  this comment 
+    // to make this
+    // section look
+    // a little more
+    // bloated as
+    // f
+    // u
+    // c
+    // k
 int fcheck(char *argv);
     // calling function from fcheck.c
+
+void readb(FILE *fp, int a, int b, char *out) {
+    fseek(fp, a, SEEK_SET);
+    out[fread(out, 1, b-a, fp)]='\0';
+    
+        // usage:
+        //   ```
+        //   char buf[256]; // or any integer
+        //   readb(file, 4, 16, out);
+        //   printf("Data: %s", out);
+        //   ```
+        // 
+        // this will read bytes 4-16 and put them in buf
+        // of course whatever retard uses 256 here will
+        // hopefully get a stack overflow, but idk
+        // be safe
+}
+
+
 
 int main() {
     char *path = NULL;
@@ -96,14 +125,95 @@ int main() {
 
 
 
-    uint32_t date;
+//    uint32_t date;
+//
+//    fseek(file, 4, SEEK_SET);
+//
+//    fread(&date, 1, 4, file);
+//
+//    printf("Build Date: ");
+//    printf("%02x \n", date);
+//
+//    fclose(file);
+//    free(path);
+        // replaced with `readb`
 
-    fseek(file, 4, SEEK_SET);
 
-    fread(&date, 1, 4, file);
 
-    printf("Build Date: ");
-    printf("%02x \n", date);
+    char out[256];
+
+    readb(file, 4, 8, out);
+
+    printf("Date built: ");
+    for (int i; i<4;i++){
+        printf("%02x", out[i]);
+        out[i]='\0';
+    }
+
+    readb(file, 12, 16, out);
+    printf("\nFlags n shit: ");
+    for (int i=0;i<4;i++){
+        printf("%02x", (unsigned char)out[i]);
+    }
+    printf("\n");
+
+    printf("\nBox:");
+    float bbox[24]={0};
+
+    readb(file, 16, 40, out);
+#include <string.h> // i was too lazy to click `gg`
+
+    memcpy(bbox, out, sizeof(bbox));    // put the bullshit 
+                                        // into bbox
+                                        // because C(unt)
+
+    for (int j=0;j<2;j++){
+        if (j%2!=0){
+            printf("\n\tMax: ");
+        } else {
+            printf("\n\tMin: ");
+        }
+        int s = j*3;
+        
+        for (int i=s;i<s+3;i++){
+            printf("%.3f", bbox[i]);
+            if (i<s+2){
+                printf(", ");
+            }
+        }
+    }
+
+        //... damn i coulda just manually did it
+        // why the fuck did i make a loop?
+        // this will serve as a memior of my stuborness
+
+    printf("\n");
+
+                    // this next section will have bones and shit
+    uint32_t bo=0;
+    uint32_t bc=0;
+        // we need to use uint32 because
+        // google ai said this is a uint32
+        // byte
+        // (i dont vibe code, i just didnt know how a wmb is structured)
+
+
+    readb(file, 40, 44, out);
+    memcpy(&bo, out, sizeof(bo));
+    readb(file, 40, 48, out);
+    memcpy(&bc, out, sizeof(bc));   // c is weird and 
+                                    // randomly decides
+                                    // that you need
+                                    // an `&` for variables
+                                    //
+                                    // i just straight up fucking guess
+                                    // lmfao
+    
+    printf("Bone offset: %u (0x%x)\nBone count: %u\n", bo,bo,bc);
+
+    uint32_t bi1 = 0;
+    uint32_t bi2 = 0;
+
 
     fclose(file);
     free(path);
