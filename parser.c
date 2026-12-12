@@ -278,7 +278,7 @@ int main(int argc, char **argv) {
     
     printf("Mesh Materials:\n");
     groups(file, 80, 88, out, &off, &size);
-    printf("   Mesh material offset:\t%u\n", off);
+    printf("   Mesh material off:\t%u\n", off);
     printf("   Mesh material count:\t%u\n", size);
 
     fclose(file);
