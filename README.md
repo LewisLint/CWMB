@@ -1,4 +1,4 @@
-#CWMB
+# CWMB
 
 CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, intended purely as a data analysis tool.
 
