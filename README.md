@@ -33,10 +33,10 @@ CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, inte
     - LoD(s) offset 
     - LoD(s) count
 
-- Colision Tree Nodes info:
-    - Colision Tree Node(s) offset
-    - Colision Tree Node(s) count
-    *(Note: this may be entirely useless to some users, as* Square Enix *doesn't necessarily use Colision Trees in character models.)*
+- Collision Tree Nodes info:
+    - Collision Tree Node(s) offset
+    - Collision Tree Node(s) count
+    *(Note: this may be entirely useless to some users, as* Square Enix *doesn't necessarily use Collision Trees in character models.)*
 
 - Bone Map info:
     - Bone Map offset
@@ -47,7 +47,7 @@ CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, inte
     - Bone set count
 
 - Material info:
-    - Matrial array offset
+    - Material array offset
     - Material count
 
 - Mesh Group info:
@@ -64,7 +64,8 @@ CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, inte
     *(Note: I am not sure what World Data Arrays are in this context, nor do other* `.wmb` *parsers out there, as the* `.wmb` *file format is undocumented)*
 
 - Eight Unknown Bytes:
-    - There are just eight random unknow bytes at the end of the header (bytes 136-144), which 
+    - There are just eight random unknown bytes at the end of the header (bytes 136-144), which are not defined anywhere, and their uses are not defined anywhere. I do not expect to elaborate on these until they are discovered, just know that this will serve as the end of the header.
+
 ## Installation
 
 ```bash
