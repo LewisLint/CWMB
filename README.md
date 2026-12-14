@@ -95,6 +95,3 @@ Development may be slow, as I am a sole developer.
 * [ ] Comparisons between 2 different `.wmb` files
 * [ ] Begin parsing content
 
-## Extra
-
-Thanks to [WoefulWolf on GitHub](https://github.com/WoefulWolf) for providing a Python parser that I could use as a reference. 
