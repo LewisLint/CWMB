@@ -89,8 +89,8 @@ Development may be slow, as I am a sole developer.
 
 ## Current Goals
 
-[x] Finish parsing the header 
-[ ] Store debug data / output in a defined file for later viewing
-[ ] Comparisons between 2 different `.wmb` files
-[ ] Begin parsing content
+* [x] Finish parsing the header 
+* [ ] Store debug data / output in a defined file for later viewing
+* [ ] Comparisons between 2 different `.wmb` files
+* [ ] Begin parsing content
 
