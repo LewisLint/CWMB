@@ -15,7 +15,7 @@
 #include <sys/stat.h>
 
 int fcheck(char *argv);
-void logg(const char *msg, FILE *fp, bool t);
+void logg(FILE *fp, bool t, const char *fmt, ...);
 bool checkdata(FILE *fp);
 
     // calling functions from external C files
@@ -52,6 +52,8 @@ void groups(FILE *fp, int a, int b, char *buf, uint32_t *out1, uint32_t *out2){
 
 
 int main(int argc, char **argv) {
+    FILE *log= NULL;
+    bool deb = false;
     if (argc < 2){
         printf("Not enough args to call cwmb\n");
         return 1;
@@ -63,9 +65,24 @@ int main(int argc, char **argv) {
                     printf("Not enough arguments to call `-l`\nYou must specify a log filepath\n");
                     return 1;
                 }
-                FILE *log = fopen(argv[i+1], "w");
-                if (!checkdata(log)){
+                log = fopen(argv[i+1], "r+");
+                if (log == NULL) {
+                    if (errno == ENOENT) {
+                        log = fopen(argv[i+1], "w+");
+                        if (log == NULL) {
+                            perror("fopen");
+                            return 1;
+                        }
+                        deb = true;
+                    } else {
+                        perror("fopen");
+                        return 1;
+                    }
+                } else {
+                    // File exists and was opened successfully.
                     struct stat st;
+                    fstat(fileno(log), &st);
+
                     fstat(fileno(log), &st);
                     printf("File `%s` already exists\nOverwrite %lld bytes from `%s?` [y/N] ", argv[i+1], (long long)st.st_size, argv[i+1]);  
                             // aparently st.st_size is very long lol
@@ -82,7 +99,10 @@ int main(int argc, char **argv) {
                             printf("Filename doesn't match.\nExiting...");
                             return 1;
                         }
+                        free(something);
                     }
+                    deb = true;
+                    log = fopen(argv[i+1], "w");
                 }
             }
         }
@@ -182,7 +202,7 @@ int main(int argc, char **argv) {
     // i got lazy,  deal with the  shitty code  you slut
     printf("Build Date: ");
     printf("%x \n", off);
-    logg( )
+    logg(log, deb, "builddate: %x | %u", off, off);
 
 
     // bytes 8-12 are unknown
@@ -255,8 +275,6 @@ int main(int argc, char **argv) {
     printf("   Bone offset:\t\t%u (0x%x)\n"
            "   Bone count:\t\t%u\n", off, off, size);
 
-    uint32_t bi1 = 0;
-    uint32_t bi2 = 0;
         // bone index translate
         // ill figure out what the hell this means sometime
         

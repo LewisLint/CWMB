@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdarg.h>
 #include <stdbool.h>
 
 
@@ -19,13 +20,15 @@ bool checkdata(FILE *fp) {
 }
 
 
-void logg(const char *msg, FILE *fp, bool t) {
-    if (!t) {
+void logg(FILE *fp, bool t, const char *fmt, ...) {
+    if (!t||!fp) {
         return;
     }
 
-
-    fprintf(fp, "%s\n", msg);
+    va_list args;
+    va_start(args,  fmt);
+    vfprintf(fp, fmt, args);
+    va_end(args);
+    fprintf(fp, "\n");
     fflush(fp);
-    
 }
