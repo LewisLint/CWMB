@@ -70,7 +70,7 @@ CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, inte
 ```bash
 git clone https://github.com/lewislint/cwmb
 cd cwmb
-gcc -O3 parser.c -o cwmb
+gcc -O3 header.c -o cwmb
 ```
 
 ## Usage
@@ -94,3 +94,6 @@ Development may be slow, as I am a sole developer.
 * [ ] Comparisons between 2 different `.wmb` files
 * [ ] Begin parsing content
 
+## Extra
+
+Thanks to [WoefulWolf on GitHub]https://github.com/woefulwolf for providing a Python parser that I could use as a reference. 
