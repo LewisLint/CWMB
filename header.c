@@ -1,29 +1,26 @@
+#define _POSIX_C_SOURCE 200809L // for fstat/fileno
 #include <stdio.h>
-#include <stdlib.h> // for free()
+#include <stdlib.h>     // for free()
 #include <unistd.h>
-#include "fcheck.c" // because tcc is a retard and `-run` wont work if i dont do this
+#include "fcheck.c"     // because tcc is a retard and `-run` wont work if i dont do this
+#include "logger.c"     // Y'all can suck a dick,  i dont care  if including a `.c` file is unstandard
+                        // arrest my ass i dare you
 #include <stdbool.h>
-#include <string.h> // i was too lazy to click `gg`
-#include <errno.h>  // im fucking stupid, 
-                    // i forgot to import
-                    // this for `errno`
+#include <string.h> 
+#include <errno.h>      // im fucking stupid, 
+                        // i forgot to import
+                        // this for `errno`
 #include <stdint.h>     // i guess for different data types
-#include <strings.h> // strings n shit
+#include <strings.h>    // strings n shit.
+#include <sys/stat.h>
 
-    // i added  this comment 
-    // to make this
-    // section look
-    // a little more
-    // bloated as
-    // f
-    // u
-    // c
-    // k
 int fcheck(char *argv);
-    // calling function from fcheck.c
+void logg(const char *msg, FILE *fp, bool t);
+bool checkdata(FILE *fp);
+
+    // calling functions from external C files
 
 
-    
 void readb(FILE *fp, int a, int b, char *out) {
     fseek(fp, a, SEEK_SET);
     out[fread(out, 1, b-a, fp)]='\0';
@@ -59,7 +56,38 @@ int main(int argc, char **argv) {
         printf("Not enough args to call cwmb\n");
         return 1;
     }
-    
+    if (argc > 3) {
+        for (int i=0;i<argc;i++){
+            if (strcmp(argv[i], "-l")==0){
+                if (i+1>=argc){
+                    printf("Not enough arguments to call `-l`\nYou must specify a log filepath\n");
+                    return 1;
+                }
+                FILE *log = fopen(argv[i+1], "w");
+                if (!checkdata(log)){
+                    struct stat st;
+                    fstat(fileno(log), &st);
+                    printf("File `%s` already exists\nOverwrite %lld bytes from `%s?` [y/N] ", argv[i+1], (long long)st.st_size, argv[i+1]);  
+                            // aparently st.st_size is very long lol
+
+                    char chk;
+                    if (scanf(" %c", &chk)!=1 || (chk != 'y' && chk != 'Y')) {
+                        printf("Exiting...\n");
+                        return 1;
+                    } else {
+                        printf("Type `%s` to delete file (safety precaution): ", argv[i+1]);
+                        char *something;
+                        scanf("%ms", &something);
+                        if (strcmp(something, argv[i+1])!=0){
+                            printf("Filename doesn't match.\nExiting...");
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     char *path = argv[1];
 //    printf("What path is your .wmb located? ");
     // artifact from before using args
@@ -154,6 +182,7 @@ int main(int argc, char **argv) {
     // i got lazy,  deal with the  shitty code  you slut
     printf("Build Date: ");
     printf("%x \n", off);
+    logg( )
 
 
     // bytes 8-12 are unknown
