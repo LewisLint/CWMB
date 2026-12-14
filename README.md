@@ -5,35 +5,66 @@ CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, inte
 ## Features 
 - WMB magic number check *(file verification)*
 - Build date info *(Cannot confirm what the date means though)*
-- Flag info *(Rather useless, no point explaining)*
+- Flag info *(still cannot confirm)*
 
 - Box info:
     - Minimum X, Y, and Z coords
     - Maximum X, Y, and Z coords
 
 - Bone info:
-    - Bone offset *(what byte defines where the bone info starts)*
-    - Bone count 
-    - Bone translation offset *(which byte defines the translation data affecting the bones)*
-    - Bone translate size *(the amount of data in the translation data)*
+    - Bone offset *(what byte corresponds to the start of the Bone data)*
+    - Bone count *(number of Bones in your model displayed as an integer)*
+    - Bone translation offset
+    - Bone translate size *(size, in bytes, of the amount of Bone translation data existing after the defined offset)*
 
 - Vertex info:
-    - Vertex group offset *(which byte vertex groups start at)*
+    - Vertex group offset
     - Vertex group count
 
+- Mesh array info:
+    - Mesh array offset
+    - Mesh array count
+
 - Batch(es) info:
-    - Batch(es) offset *(defines where batch info starts)*
+    - Batch(es) offset 
     - batch(es) count
 
-- LODs (**L**evels **o**f **D**etail) info:
-    - LOD(s) offset *(where LOD(s) start)*
-    - LOD(s) count
+- LoDs (**L**evels **o**f **D**etail) info:
+    - LoD(s) offset 
+    - LoD(s) count
+
+- Colision Tree Nodes info:
+    - Colision Tree Node(s) offset
+    - Colision Tree Node(s) count
+    *(Note: this may be entirely useless to some users, as* Square Enix *doesn't necessarily use Colision Trees in character models.)*
+
+- Bone Map info:
+    - Bone Map offset
+    - Bone Map count
+
+- Bone Set info:
+    - Bone Set offset
+    - Bone set count
+
+- Material info:
+    - Matrial array offset
+    - Material count
+
+- Mesh Group info:
+    - Mesh group array offset
+    - Mesh group count
 
 - Mesh materials info:
     - Mesh materials offset *(where mesh material data starts)*
     - Mesh materials count
 
+- World Data array:
+    - World Data array offset
+    - World Data array count
+    *(Note: I am not sure what World Data Arrays are in this context, nor do other* `.wmb` *parsers out there, as the* `.wmb` *file format is undocumented)*
 
+- Eight Unknown Bytes:
+    - There are just eight random unknow bytes at the end of the header (bytes 136-144), which 
 ## Installation
 
 ```bash
@@ -58,8 +89,8 @@ Development may be slow, as I am a sole developer.
 
 ## Current Goals
 
-- Finish parsing the header
-- Store debug data / output in a defined file for later viewing
-- Comparisons between 2 different `.wmb` files
-- Begin parsing content
+[x] Finish parsing the header 
+[ ] Store debug data / output in a defined file for later viewing
+[ ] Comparisons between 2 different `.wmb` files
+[ ] Begin parsing content
 
