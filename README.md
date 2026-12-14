@@ -96,4 +96,4 @@ Development may be slow, as I am a sole developer.
 
 ## Extra
 
-Thanks to [WoefulWolf on GitHub]https://github.com/woefulwolf for providing a Python parser that I could use as a reference. 
+Thanks to [WoefulWolf on GitHub](https://github.com/WoefulWolf) for providing a Python parser that I could use as a reference. 
