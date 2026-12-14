@@ -2,6 +2,8 @@
 
 CWMB parses *Square Enix*'s default `.wmb` undocumented binary file format, intended purely as a data analysis tool.
 
+![CWMB Demo](demo.gif)
+
 ## Features 
 - WMB magic number check *(file verification)*
 - Build date info *(Cannot confirm what the date means though)*
